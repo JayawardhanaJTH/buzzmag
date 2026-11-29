@@ -150,10 +150,10 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
             '#ed0e28'
         );
 
-        // Ad: 300x300 Ad after Sports (home_col3_ad_3)
-        if ( function_exists( 'buzzmag_render_ad_space' ) ) {
-            buzzmag_render_ad_space( 'home_col3_ad_3', 'fl-ad-300x300' );
-        }
+        // // Ad: 300x300 Ad after Sports (home_col3_ad_3)
+        // if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+        //     buzzmag_render_ad_space( 'home_col3_ad_3', 'fl-ad-300x300' );
+        // }
         ?>
 
         <!-- 5. Foreign -->
@@ -166,10 +166,10 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
             '#16a085'
         );
 
-        // Ad: 300x300 Ad after Foreign (home_col3_ad_4)
-        if ( function_exists( 'buzzmag_render_ad_space' ) ) {
-            buzzmag_render_ad_space( 'home_col3_ad_4', 'fl-ad-300x300' );
-        }
+        // // Ad: 300x300 Ad after Foreign (home_col3_ad_4)
+        // if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+        //     buzzmag_render_ad_space( 'home_col3_ad_4', 'fl-ad-300x300' );
+        // }
         ?>
 
         <!-- 6. Featured -->
@@ -186,7 +186,7 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
 
     <!-- 5. End of Page: Video / YouTube column (as desktop 3rd column) & Utilities -->
     <section class="fl-mobile-section fl-mobile-videos-utilities">
-        <?php buzzmag_render_mobile_column_3_utilities(); ?>
+        <?php buzzmag_render_mobile_column_3_utilities(true); ?>
     </section>
 </div>
 

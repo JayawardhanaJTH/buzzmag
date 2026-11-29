@@ -840,7 +840,7 @@ function buzzmag_render_column_3_utilities()
  *  8. Facebook Page Card
  *  9. TikTok Banner
  */
-function buzzmag_render_mobile_column_3_utilities()
+function buzzmag_render_mobile_column_3_utilities($renderVerticalAds = false)
 {
     // 1. Video Channels (4 Standalone Cards)
     buzzmag_render_video_channels_card();
@@ -850,6 +850,10 @@ function buzzmag_render_mobile_column_3_utilities()
 
     // 3. Cartoon of the Day
     buzzmag_render_cartoon_card();
+
+    if ($renderVerticalAds && function_exists('buzzmag_render_twin_vertical_ads')) {
+        buzzmag_render_twin_vertical_ads('home_col3_vert_1', 'home_col3_vert_2');
+    }
 
     // 4. WhatsApp Community Banner
     buzzmag_render_whatsapp_banner();
