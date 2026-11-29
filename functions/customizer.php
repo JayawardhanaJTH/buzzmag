@@ -2032,7 +2032,7 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 		$wp_customize->add_control( 'post_sidebar_vert_1', array(
 			'label'       => esc_html__( 'Post / Category Ad 6: Side Panel Middle - Vertical Ad 1 (155x600)', 'buzzmag' ),
-			'description' => esc_html__( 'First vertical skyscraper ad in the middle of side panel (side-by-side pair on Single Post & Category Page).', 'buzzmag' ),
+			'description' => esc_html__( 'First vertical skyscraper ad in the middle of side panel, placed after Category 2 (Political) (side-by-side pair on Single Post & Category Page).', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,
@@ -2044,7 +2044,7 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 		$wp_customize->add_control( 'post_sidebar_vert_2', array(
 			'label'       => esc_html__( 'Post / Category Ad 7: Side Panel Middle - Vertical Ad 2 (155x600)', 'buzzmag' ),
-			'description' => esc_html__( 'Second vertical skyscraper ad in the middle of side panel (side-by-side pair on Single Post & Category Page).', 'buzzmag' ),
+			'description' => esc_html__( 'Second vertical skyscraper ad in the middle of side panel, placed after Category 2 (Political) (side-by-side pair on Single Post & Category Page).', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,
@@ -2056,7 +2056,7 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 		$wp_customize->add_control( 'post_sidebar_ad_1', array(
 			'label'       => esc_html__( 'Post / Category Ad 8: Side Panel - Ad #1 (300x300)', 'buzzmag' ),
-			'description' => esc_html__( 'Placed after Category 2 (Political) on Single Post & Category Page.', 'buzzmag' ),
+			'description' => esc_html__( 'Placed after Category 1 (Local) on Single Post & Category Page.', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,
@@ -2068,7 +2068,7 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 		$wp_customize->add_control( 'post_sidebar_ad_2', array(
 			'label'       => esc_html__( 'Post / Category Ad 9: Side Panel - Ad #2 (300x300)', 'buzzmag' ),
-			'description' => esc_html__( 'Placed after Category 4 (Business) on Single Post & Category Page.', 'buzzmag' ),
+			'description' => esc_html__( 'Placed after Category 3 (Off Road) on Single Post & Category Page.', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,
@@ -2080,7 +2080,7 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 		$wp_customize->add_control( 'post_sidebar_ad_3', array(
 			'label'       => esc_html__( 'Post / Category Ad 10: Side Panel - Ad #3 (300x300)', 'buzzmag' ),
-			'description' => esc_html__( 'Placed after Category 5 (Sports) on Single Post & Category Page.', 'buzzmag' ),
+			'description' => esc_html__( 'Placed after Category 4 (Business) on Single Post & Category Page.', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,
@@ -2092,7 +2092,7 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 		$wp_customize->add_control( 'post_sidebar_ad_4', array(
 			'label'       => esc_html__( 'Post / Category Ad 11: Side Panel - Ad #4 (300x300)', 'buzzmag' ),
-			'description' => esc_html__( 'Placed after Category 6 (Foreign) on Single Post & Category Page.', 'buzzmag' ),
+			'description' => esc_html__( 'Placed after Category 5 (Sports) on Single Post & Category Page.', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,
