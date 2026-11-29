@@ -65,6 +65,14 @@ $sports_slug  = get_theme_mod( 'cat_slug_sports', 'sports' );
                 <?php endif; ?>
             </div>
 
+            <!-- Ad: Desktop Column 1 300x300 Ad after Latest News -->
+            <?php
+            $show_last_ads_in_col12 = get_theme_mod( 'show_col3_last_ads_in_col12', true );
+            if ( $show_last_ads_in_col12 && function_exists( 'buzzmag_render_ad_space' ) ) {
+                buzzmag_render_ad_space( 'home_col3_ad_3', 'fl-ad-300x300 fl-col1-ad-300' );
+            }
+            ?>
+
             <!-- Under Latest 10: Top Most Viewed Post from last 4 days -->
             <div class="fl-most-viewed-4days-wrap">
                 <div class="fl-col-header sub-header">
@@ -97,6 +105,13 @@ $sports_slug  = get_theme_mod( 'cat_slug_sports', 'sports' );
                 'fa-map-marker',
                 '#2980b9'
             );
+            ?>
+
+            <!-- Ad: Desktop Column 2 300x300 Ad after Local News -->
+            <?php
+            if ( $show_last_ads_in_col12 && function_exists( 'buzzmag_render_ad_space' ) ) {
+                buzzmag_render_ad_space( 'home_col3_ad_4', 'fl-ad-300x300 fl-col2-ad-300' );
+            }
             ?>
 
             <!-- 2. Off Road / Foreign -->

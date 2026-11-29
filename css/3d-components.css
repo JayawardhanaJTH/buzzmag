@@ -2717,6 +2717,37 @@ body.fl-drawer-open {
     border-radius: 6px;
 }
 
+/* Desktop Columns 1 & 2 300x300 Ad Containers */
+.fl-col1-ad-300,
+.fl-col2-ad-300 {
+    width: 100%;
+    max-width: 300px;
+    margin: 22px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    clear: both;
+    box-sizing: border-box;
+}
+
+.fl-col1-ad-300 .fl-ad-content,
+.fl-col2-ad-300 .fl-ad-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.fl-col1-ad-300 img,
+.fl-col2-ad-300 img,
+.fl-col1-ad-300 ins.adsbygoogle,
+.fl-col2-ad-300 ins.adsbygoogle {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
 /* Twin Vertical Skyscraper Ads (155x600 + 155x600 Side-by-Side) */
 .fl-ad-twin-vertical {
     display: flex;

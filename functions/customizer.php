@@ -1903,12 +1903,25 @@ function buzzmag_customizer( $wp_customize ) {
 			'priority'    => $ad_p++,
 		) );
 
+		$wp_customize->add_setting( 'show_col3_last_ads_in_col12', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'show_col3_last_ads_in_col12', array(
+			'label'       => esc_html__( 'Show Last Two 300x300 Ads in Columns 1 & 2', 'buzzmag' ),
+			'description' => esc_html__( 'Check to show Home Ad 10 in Column 1 (after Latest News) and Home Ad 11 in Column 2 (after Local News) on Desktop. Uncheck to show them in Column 3.', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
 		$wp_customize->add_setting( 'home_col3_ad_3', array(
 			'default'           => '',
 			'sanitize_callback' => 'buzzmag_sanitize_ad_code',
 		) );
 		$wp_customize->add_control( 'home_col3_ad_3', array(
-			'label'       => esc_html__( 'Home Ad 10: 3rd Column - Ad #3 (300x300)', 'buzzmag' ),
+			'label'       => esc_html__( 'Home Ad 10: 300x300 Ad #3 (Column 1 or 3)', 'buzzmag' ),
+			'description' => esc_html__( 'Displayed in Column 1 (after Latest News) when the checkbox above is checked; otherwise displayed in Column 3.', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,
@@ -1919,7 +1932,8 @@ function buzzmag_customizer( $wp_customize ) {
 			'sanitize_callback' => 'buzzmag_sanitize_ad_code',
 		) );
 		$wp_customize->add_control( 'home_col3_ad_4', array(
-			'label'       => esc_html__( 'Home Ad 11: 3rd Column - Ad #4 (300x300)', 'buzzmag' ),
+			'label'       => esc_html__( 'Home Ad 11: 300x300 Ad #4 (Column 2 or 3)', 'buzzmag' ),
+			'description' => esc_html__( 'Displayed in Column 2 (after Local News) when the checkbox above is checked; otherwise displayed in Column 3.', 'buzzmag' ),
 			'section'     => 'buzzmag_ad_spaces_section',
 			'type'        => 'textarea',
 			'priority'    => $ad_p++,

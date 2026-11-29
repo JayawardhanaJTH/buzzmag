@@ -714,6 +714,8 @@ function buzzmag_render_video_channels_card() {
  * and the 7 Column-3 custom ad placements.
  */
 function buzzmag_render_column_3_utilities() {
+    $show_last_ads_in_col12 = get_theme_mod( 'show_col3_last_ads_in_col12', true );
+
     // 1. Beginning of 3rd Column (300x300 Ad)
     if ( function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_top', 'fl-ad-300x300' );
@@ -722,40 +724,40 @@ function buzzmag_render_column_3_utilities() {
     // 2. Video Channels (4 Standalone Cards)
     buzzmag_render_video_channels_card();
 
-    // 3. 3rd Column 300x300 Ad #1
+    // 3. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
+    buzzmag_render_top_stories_card();
+
+    // 4. 3rd Column 300x300 Ad #1 (Reshuffled: perfectly placed after Top Stories)
     if ( function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_1', 'fl-ad-300x300' );
     }
 
-    // 4. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
-    buzzmag_render_top_stories_card();
+    // 5. Cartoon of the Day
+    buzzmag_render_cartoon_card();
 
-    // 5. Middle of 3rd Column: Two Vertical Ads (155x600 side-by-side)
+    // 6. Middle of 3rd Column: Two Vertical Ads (155x600 side-by-side)
     if ( function_exists( 'buzzmag_render_twin_vertical_ads' ) ) {
         buzzmag_render_twin_vertical_ads( 'home_col3_vert_1', 'home_col3_vert_2' );
     }
 
-    // 6. Cartoon of the Day
-    buzzmag_render_cartoon_card();
+    // 7. WhatsApp Community Banner
+    buzzmag_render_whatsapp_banner();
 
-    // 7. 3rd Column 300x300 Ad #2
+    // 8. 3rd Column 300x300 Ad #2 (Reshuffled: placed after WhatsApp Banner)
     if ( function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_2', 'fl-ad-300x300' );
     }
 
-    // 8. WhatsApp Community Banner
-    buzzmag_render_whatsapp_banner();
-
     // 9. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
     buzzmag_render_astrology_card();
 
-    // 10. 3rd Column 300x300 Ad #3
-    if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+    // 10. Advertise With Us (Links to WhatsApp)
+    buzzmag_render_advertise_banner();
+
+    // 11. 3rd Column 300x300 Ad #3 (Rendered here only if not moved to Column 1)
+    if ( ! $show_last_ads_in_col12 && function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_3', 'fl-ad-300x300' );
     }
-
-    // 11. Advertise With Us (Links to WhatsApp)
-    buzzmag_render_advertise_banner();
 
     // 12. Facebook Page Card
     buzzmag_render_facebook_banner();
@@ -763,8 +765,8 @@ function buzzmag_render_column_3_utilities() {
     // 13. TikTok Banner
     buzzmag_render_tiktok_banner();
 
-    // 14. 3rd Column 300x300 Ad #4 (End of Column)
-    if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+    // 14. 3rd Column 300x300 Ad #4 (End of Column: rendered here only if not moved to Column 2)
+    if ( ! $show_last_ads_in_col12 && function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_4', 'fl-ad-300x300' );
     }
 }
