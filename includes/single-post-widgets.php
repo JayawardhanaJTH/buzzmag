@@ -5,7 +5,7 @@
  * Implements:
  * - Under post: Latest (6 posts) & Most Read (under 36hr most view 6)
  * - Sidebar: Main 6 categories with 3 posts each (3D for category)
- *   (Local, Off road, Business, Sports, Foreign, Featured)
+ *   (Local, Political, Off road, Business, Sports, Foreign)
  *
  * @package BuzzMag
  */
@@ -95,7 +95,16 @@ function buzzmag_render_single_under_post( $current_post_id = 0, $show_middle_ad
 /**
  * Render Single Post Sidebar 6 Main Categories (3 posts each in 3D category cards)
  *
- * Categories: Local, Off road, Business, Sports, Foreign, Political
+ * Categories: Local, Political, Off Road, Business, Sports, Foreign
+ *
+ * Ad sequence:
+ *  - Top: post_sidebar_top (300x300 Ad)
+ *  - After Category 1 (Local): post_sidebar_ad_1 (300x300 Ad 1)
+ *  - After Category 2 (Political): post_sidebar_vert_1 & post_sidebar_vert_2 (Two Vertical Ads 155x600 side-by-side)
+ *  - After Category 3 (Off Road): post_sidebar_ad_2 (300x300 Ad 2)
+ *  - After Category 4 (Business): post_sidebar_ad_3 (300x300 Ad 3)
+ *  - After Category 5 (Sports): post_sidebar_ad_4 (300x300 Ad 4)
+ *  - After Category 6 (Foreign): post_sidebar_ad_5 (300x300 Ad 5)
  *
  * @param int $current_post_id Current post ID.
  */
@@ -160,28 +169,28 @@ function buzzmag_render_single_sidebar_categories( $current_post_id = 0 ) {
             </div>
 
             <?php
-            // Side Panel Ad 1: After Category 2 (Political, idx 1)
-            if ( 1 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
+            // Side Panel Ad 1: After Category 1 (Local, idx 0)
+            if ( 0 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
                 buzzmag_render_ad_space( 'post_sidebar_ad_1', 'fl-ad-300x300' );
             }
 
-            // Side Panel Middle: Two Vertical Ads (155x600 side-by-side, after Category 3 Off Road, idx 2)
-            if ( 2 === $idx && function_exists( 'buzzmag_render_twin_vertical_ads' ) ) {
+            // Side Panel Middle: Two Vertical Ads (155x600 side-by-side, after Category 2 Political, idx 1)
+            if ( 1 === $idx && function_exists( 'buzzmag_render_twin_vertical_ads' ) ) {
                 buzzmag_render_twin_vertical_ads( 'post_sidebar_vert_1', 'post_sidebar_vert_2' );
             }
 
-            // Side Panel Ad 2: After Category 4 (Business, idx 3)
-            if ( 3 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
+            // Side Panel Ad 2: After Category 3 (Off Road, idx 2)
+            if ( 2 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
                 buzzmag_render_ad_space( 'post_sidebar_ad_2', 'fl-ad-300x300' );
             }
 
-            // Side Panel Ad 3: After Category 5 (Sports, idx 4)
-            if ( 4 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
+            // Side Panel Ad 3: After Category 4 (Business, idx 3)
+            if ( 3 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
                 buzzmag_render_ad_space( 'post_sidebar_ad_3', 'fl-ad-300x300' );
             }
 
-            // Side Panel Ad 4: After Category 6 (Foreign, idx 5)
-            if ( 5 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
+            // Side Panel Ad 4: After Category 5 (Sports, idx 4)
+            if ( 4 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
                 buzzmag_render_ad_space( 'post_sidebar_ad_4', 'fl-ad-300x300' );
             }
             ?>
