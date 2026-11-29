@@ -2718,11 +2718,22 @@ body.fl-drawer-open {
 }
 
 /* Desktop Columns 1 & 2 300x300 Ad Containers */
-.fl-col1-ad-300,
-.fl-col2-ad-300 {
+.fl-col1-ad-300 {
     width: 100%;
     max-width: 300px;
     margin: 22px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    clear: both;
+    box-sizing: border-box;
+}
+
+.fl-col2-ad-300 {
+    width: 100%;
+    max-width: 300px;
+    margin: auto;
     display: flex;
     justify-content: center;
     align-items: center;

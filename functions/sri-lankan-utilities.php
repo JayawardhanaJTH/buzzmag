@@ -715,6 +715,7 @@ function buzzmag_render_video_channels_card() {
  */
 function buzzmag_render_column_3_utilities() {
     $show_last_ads_in_col12 = get_theme_mod( 'show_col3_last_ads_in_col12', true );
+    $hide_video_channels    = (bool) get_theme_mod( 'hide_video_channels', false );
 
     // 1. Beginning of 3rd Column (300x300 Ad)
     if ( function_exists( 'buzzmag_render_ad_space' ) ) {
@@ -723,14 +724,14 @@ function buzzmag_render_column_3_utilities() {
 
     // 2. Video Channels (4 Standalone Cards)
     buzzmag_render_video_channels_card();
-
-    // 3. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
-    buzzmag_render_top_stories_card();
-
-    // 4. 3rd Column 300x300 Ad #1 (Reshuffled: perfectly placed after Top Stories)
-    if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+    
+    // 3. 3rd Column 300x300 Ad #1 (Shown here when Video Channels IS hidden)
+    if ( $hide_video_channels && function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_1', 'fl-ad-300x300' );
     }
+
+    // 4. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
+    buzzmag_render_top_stories_card();
 
     // 5. Cartoon of the Day
     buzzmag_render_cartoon_card();
@@ -751,21 +752,29 @@ function buzzmag_render_column_3_utilities() {
     // 9. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
     buzzmag_render_astrology_card();
 
-    // 10. Advertise With Us (Links to WhatsApp)
+    // 10. Calendar Widget
+    buzzmag_render_calendar_card();
+
+    // 11. 3rd Column 300x300 Ad #1 (Shown here when Video Channels is NOT hidden)
+    if ( ! $hide_video_channels && function_exists( 'buzzmag_render_ad_space' ) ) {
+        buzzmag_render_ad_space( 'home_col3_ad_1', 'fl-ad-300x300' );
+    }
+
+    // 12. Advertise With Us (Links to WhatsApp)
     buzzmag_render_advertise_banner();
 
-    // 11. 3rd Column 300x300 Ad #3 (Rendered here only if not moved to Column 1)
+    // 13. 3rd Column 300x300 Ad #3 (Rendered here only if not moved to Column 1)
     if ( ! $show_last_ads_in_col12 && function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_3', 'fl-ad-300x300' );
     }
 
-    // 12. Facebook Page Card
+    // 14. Facebook Page Card
     buzzmag_render_facebook_banner();
 
-    // 13. TikTok Banner
+    // 15. TikTok Banner
     buzzmag_render_tiktok_banner();
 
-    // 14. 3rd Column 300x300 Ad #4 (End of Column: rendered here only if not moved to Column 2)
+    // 16. 3rd Column 300x300 Ad #4 (End of Column: rendered here only if not moved to Column 2)
     if ( ! $show_last_ads_in_col12 && function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_4', 'fl-ad-300x300' );
     }
@@ -808,13 +817,16 @@ function buzzmag_render_mobile_column_3_utilities() {
     // 8. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
     buzzmag_render_astrology_card();
 
-    // 9. Advertise With Us (Links to WhatsApp)
+    // 9. Calendar Widget
+    buzzmag_render_calendar_card();
+
+    // 10. Advertise With Us (Links to WhatsApp)
     buzzmag_render_advertise_banner();
 
-    // 10. Facebook Page Card
+    // 11. Facebook Page Card
     buzzmag_render_facebook_banner();
 
-    // 11. TikTok Banner
+    // 12. TikTok Banner
     buzzmag_render_tiktok_banner();
 }
 
