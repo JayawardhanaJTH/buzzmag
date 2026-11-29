@@ -725,8 +725,8 @@ function buzzmag_render_column_3_utilities() {
     // 2. Video Channels (4 Standalone Cards)
     buzzmag_render_video_channels_card();
     
-    // 3. 3rd Column 300x300 Ad #1 (Shown here when Video Channels IS hidden)
-    if ( $hide_video_channels && function_exists( 'buzzmag_render_ad_space' ) ) {
+    // 3. 3rd Column 300x300 Ad #1 (Shown here when Video Channels IS NOT hidden)
+    if ( ! $hide_video_channels && function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_1', 'fl-ad-300x300' );
     }
 
@@ -755,8 +755,8 @@ function buzzmag_render_column_3_utilities() {
     // 10. Calendar Widget
     buzzmag_render_calendar_card();
 
-    // 11. 3rd Column 300x300 Ad #1 (Shown here when Video Channels is NOT hidden)
-    if ( ! $hide_video_channels && function_exists( 'buzzmag_render_ad_space' ) ) {
+    // 11. 3rd Column 300x300 Ad #1 (Shown here when Video Channels is hidden)
+    if ( $hide_video_channels && function_exists( 'buzzmag_render_ad_space' ) ) {
         buzzmag_render_ad_space( 'home_col3_ad_1', 'fl-ad-300x300' );
     }
 
