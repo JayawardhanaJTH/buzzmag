@@ -824,74 +824,48 @@ function buzzmag_render_column_3_utilities()
 }
 
 /**
- * Render Mobile 3rd Column Utilities Stack
+ * Render Mobile Utilities Stack
  *
- * Dedicated rendering method for mobile view with mobile utilities stack and
- * mobile utility ad placements. Only rendered on mobile requests (via buzzmag_is_mobile()).
+ * Dedicated rendering method for mobile view with mobile utilities stack.
+ * Only rendered on mobile requests (via buzzmag_is_mobile()).
  *
  * Sequence of elements:
- *  1. Beginning of 3rd Column (300x300 Ad, home_col3_top)
- *  2. Video Channels (4 Standalone Cards)
- *  3. 3rd Column 300x300 Ad #1 (Shown here when Video Channels is visible)
- *  4. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
- *  5. Cartoon of the Day
- *  6. 3rd Column 300x300 Ad #2 (home_col3_ad_2)
- *  7. WhatsApp Community Banner
- *  8. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
- *  9. Calendar Widget
- * 10. 3rd Column 300x300 Ad #1 (Shown here when Video Channels is hidden)
- * 11. Advertise With Us (Links to WhatsApp)
- * 12. Facebook Page Card
- * 13. TikTok Banner
+ *  1. Video Channels (4 Standalone Cards)
+ *  2. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
+ *  3. Cartoon of the Day
+ *  4. WhatsApp Community Banner
+ *  5. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
+ *  6. Calendar Widget
+ *  7. Advertise With Us (Links to WhatsApp)
+ *  8. Facebook Page Card
+ *  9. TikTok Banner
  */
 function buzzmag_render_mobile_column_3_utilities()
 {
-    $hide_video_channels    = (bool) get_theme_mod('hide_video_channels', false);
-
-    // 1. Beginning of 3rd Column (300x300 Ad)
-    if (function_exists('buzzmag_render_ad_space')) {
-        buzzmag_render_ad_space('home_col3_top', 'fl-ad-300x300');
-    }
-
-    // 2. Video Channels (4 Standalone Cards)
+    // 1. Video Channels (4 Standalone Cards)
     buzzmag_render_video_channels_card();
 
-    // 3. 3rd Column 300x300 Ad #1 (Shown here when Video Channels is visible)
-    if (! $hide_video_channels && function_exists('buzzmag_render_ad_space')) {
-        buzzmag_render_ad_space('home_col3_ad_1', 'fl-ad-300x300');
-    }
-
-    // 4. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
+    // 2. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
     buzzmag_render_top_stories_card();
 
-    // 5. Cartoon of the Day
+    // 3. Cartoon of the Day
     buzzmag_render_cartoon_card();
 
-    // 6. 3rd Column 300x300 Ad #2
-    if (function_exists('buzzmag_render_ad_space')) {
-        buzzmag_render_ad_space('home_col3_ad_2', 'fl-ad-300x300');
-    }
-
-    // 7. WhatsApp Community Banner
+    // 4. WhatsApp Community Banner
     buzzmag_render_whatsapp_banner();
 
-    // 8. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
+    // 5. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
     buzzmag_render_astrology_card();
 
-    // 9. Calendar Widget
+    // 6. Calendar Widget
     buzzmag_render_calendar_card();
 
-    // 10. 3rd Column 300x300 Ad #1 (Shown here when Video Channels is hidden)
-    if ($hide_video_channels && function_exists('buzzmag_render_ad_space')) {
-        buzzmag_render_ad_space('home_col3_ad_1', 'fl-ad-300x300');
-    }
-
-    // 11. Advertise With Us (Links to WhatsApp)
+    // 7. Advertise With Us (Links to WhatsApp)
     buzzmag_render_advertise_banner();
 
-    // 12. Facebook Page Card
+    // 8. Facebook Page Card
     buzzmag_render_facebook_banner();
 
-    // 13. TikTok Banner
+    // 9. TikTok Banner
     buzzmag_render_tiktok_banner();
 }

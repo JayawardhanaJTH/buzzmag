@@ -91,6 +91,7 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
 
     <!-- 4. Category Blocks (3 Posts from each): Local, Off road, Business, Sports, Foreign, Featured -->
     <section class="fl-mobile-section fl-mobile-categories">
+        
         <!-- 1. Local News -->
         <?php
         buzzmag_render_category_3d_card(
@@ -100,6 +101,11 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
             'fa-map-marker',
             '#2980b9'
         );
+
+        // Ad: 300x300 Ad after Local News (home_col3_top)
+        if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+            buzzmag_render_ad_space( 'home_col3_top', 'fl-ad-300x300' );
+        }
         ?>
 
         <!-- 2. Off Road -->
@@ -111,6 +117,11 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
             'fa-road',
             '#e67e22'
         );
+
+        // Ad: 300x300 Ad after Off Road (home_col3_ad_1)
+        if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+            buzzmag_render_ad_space( 'home_col3_ad_1', 'fl-ad-300x300' );
+        }
         ?>
 
         <!-- 3. Business -->
@@ -122,6 +133,11 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
             'fa-line-chart',
             '#27ae60'
         );
+
+        // Ad: 300x300 Ad after Business (home_col3_ad_2)
+        if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+            buzzmag_render_ad_space( 'home_col3_ad_2', 'fl-ad-300x300' );
+        }
         ?>
 
         <!-- 4. Sports -->
@@ -133,6 +149,11 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
             'fa-trophy',
             '#ed0e28'
         );
+
+        // Ad: 300x300 Ad after Sports (home_col3_ad_3)
+        if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+            buzzmag_render_ad_space( 'home_col3_ad_3', 'fl-ad-300x300' );
+        }
         ?>
 
         <!-- 5. Foreign -->
@@ -144,6 +165,11 @@ $featured_slug = get_theme_mod( 'cat_slug_featured', 'featured' );
             'fa-globe',
             '#16a085'
         );
+
+        // Ad: 300x300 Ad after Foreign (home_col3_ad_4)
+        if ( function_exists( 'buzzmag_render_ad_space' ) ) {
+            buzzmag_render_ad_space( 'home_col3_ad_4', 'fl-ad-300x300' );
+        }
         ?>
 
         <!-- 6. Featured -->

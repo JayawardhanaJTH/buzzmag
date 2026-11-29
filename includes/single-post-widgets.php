@@ -102,13 +102,13 @@ function buzzmag_render_single_under_post( $current_post_id = 0, $show_middle_ad
  *  - After Category 1 (Local): post_sidebar_ad_1 (300x300 Ad 1)
  *  - After Category 2 (Political): post_sidebar_vert_1 & post_sidebar_vert_2 (Two Vertical Ads 155x600 side-by-side)
  *  - After Category 3 (Off Road): post_sidebar_ad_2 (300x300 Ad 2)
- *  - After Category 4 (Business): post_sidebar_ad_3 (300x300 Ad 3)
- *  - After Category 5 (Sports): post_sidebar_ad_4 (300x300 Ad 4)
- *  - After Category 6 (Foreign): post_sidebar_ad_5 (300x300 Ad 5)
+ *  - After Category 4 (Business): post_sidebar_ad_3 (300x300 Ad 3, desktop only)
+ *  - After Category 5 (Sports): post_sidebar_ad_4 (300x300 Ad 4, desktop only)
  *
  * @param int $current_post_id Current post ID.
  */
 function buzzmag_render_single_sidebar_categories( $current_post_id = 0 ) {
+    $is_mobile     = function_exists( 'buzzmag_is_mobile' ) ? buzzmag_is_mobile() : wp_is_mobile();
     $local_slug    = get_theme_mod( 'cat_slug_local', 'local' );
     $offroad_slug  = get_theme_mod( 'cat_slug_offroad', 'off-road' );
     $biz_slug      = get_theme_mod( 'cat_slug_business', 'business' );
@@ -184,21 +184,21 @@ function buzzmag_render_single_sidebar_categories( $current_post_id = 0 ) {
                 buzzmag_render_ad_space( 'post_sidebar_ad_2', 'fl-ad-300x300' );
             }
 
-            // Side Panel Ad 3: After Category 4 (Business, idx 3)
-            if ( 3 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
-                buzzmag_render_ad_space( 'post_sidebar_ad_3', 'fl-ad-300x300' );
+            // Side Panel Ad 3: After Category 4 (Business, idx 3) - Desktop Only
+            if ( ! $is_mobile && 3 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
+                buzzmag_render_ad_space( 'post_sidebar_ad_3', 'fl-ad-300x300 fl-desktop-only' );
             }
 
-            // Side Panel Ad 4: After Category 5 (Sports, idx 4)
-            if ( 4 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
-                buzzmag_render_ad_space( 'post_sidebar_ad_4', 'fl-ad-300x300' );
+            // Side Panel Ad 4: After Category 5 (Sports, idx 4) - Desktop Only
+            if ( ! $is_mobile && 4 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
+                buzzmag_render_ad_space( 'post_sidebar_ad_4', 'fl-ad-300x300 fl-desktop-only' );
             }
             ?>
         <?php endforeach; ?>
     </div>
 
     <!-- Mobile-Only: Homepage 3rd Column Utilities (Videos & Sri Lankan Utilities) at bottom of single post view -->
-    <?php if ( function_exists( 'buzzmag_is_mobile' ) ? buzzmag_is_mobile() : wp_is_mobile() ) : ?>
+    <?php if ( $is_mobile ) : ?>
         <div class="fl-mobile-only fl-single-mobile-utilities-wrap">
             <div class="fl-mobile-videos-utilities">
                 <?php buzzmag_render_mobile_column_3_utilities(); ?>
