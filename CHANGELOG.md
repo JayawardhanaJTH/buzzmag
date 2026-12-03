@@ -11,25 +11,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ---
 
 ## [Unreleased]
-- **Theme Ad Spaces Management Engine (15+ Custom Ad Slots & Global Sticky Bottom Banner)** (`functions/ads-management.php`, `functions/customizer.php`, `css/3d-components.css`):
+
+## [3.2.4] - 2026-11-30
+
+### Added & Changed
+- **Desktop & Mobile Ad Layout Overhaul** (`includes/home-desktop.php`, `includes/home-mobile.php`, `functions/sri-lankan-utilities.php`, `includes/single-post-widgets.php`, `functions/customizer.php`):
+  - Added Customizer checkbox `show_col3_last_ads_in_col12` to toggle placing `home_col3_ad_3` (after Latest News in Desktop Column 1) and `home_col3_ad_4` (after Local News in Desktop Column 2) vs. at the bottom of Column 3.
+  - Reshuffled Desktop Column 3 ads and fixed `home_col3_ad_1` conditional placement (after Video Channels when visible; after Calendar when hidden).
+  - Restored `buzzmag_render_calendar_card()` in both desktop and mobile utilities stacks.
+  - Interleaved `home_col3_top`, `home_col3_ad_1`, and `home_col3_ad_2` between mobile homepage categories (`includes/home-mobile.php`) and removed duplicate ad slots from `buzzmag_render_mobile_column_3_utilities()`.
+  - Added optional `$renderVerticalAds = false` parameter to `buzzmag_render_mobile_column_3_utilities()` so twin vertical ads (`home_col3_vert_1`, `home_col3_vert_2`) render on mobile homepage (`true`) without duplicating on single post mobile views (`false`).
+  - Hid `post_sidebar_ad_3` and `post_sidebar_ad_4` on mobile devices in `includes/single-post-widgets.php` via `! $is_mobile` and `.fl-desktop-only`.
+  - Aligned all 11 inner post / side panel ad descriptions in `functions/customizer.php` with the actual sidebar category order (Local, Political, Off Road, Business, Sports, Foreign).
+  - Reduced mobile `.fl-lead-media` min-height in `css/3d-components.css` to eliminate black space below lead story images on mobile.
+
+### Previous Unreleased Notes (Consolidated into 3.1.x–3.2.x)
+- **Theme Ad Spaces Management Engine (Custom Ad Slots & Global Sticky Bottom Banner)** (`functions/ads-management.php`, `functions/customizer.php`, `css/3d-components.css`):
   - Created centralized ad rendering helper `buzzmag_render_ad_space()` supporting raw HTML, Google AdSense scripts, images, and shortcodes with zero empty whitespace when unused.
   - Implemented **Global Sticky Bottom Banner Ad** (`sticky_bottom_ad`) hooked to `wp_footer` across all pages with a floating dismiss button, backdrop-filter blur, dark mode support, and mobile toggle (`hide_sticky_bottom_mobile`).
-  - Added **Homepage Desktop Ad Slots**: Home Top (`home_ad_top`), Column 2 Mid (`home_ad_col2`), Column 3 Mid (`home_ad_col3`), Mid-Page Leaderboard (`home_ad_mid`), and Home Bottom (`home_ad_bottom`).
-  - Added **Homepage Mobile Ad Slots**: After Latest 10 (`home_ad_mobile_1`), After Top Stories (`home_ad_mobile_2`), Between Category Blocks (`home_ad_mobile_3`), and Mobile Bottom (`home_ad_mobile_bottom`).
-  - Added **Single Post Ad Slots**: Top of Post (`post_ad_top`), Content Bottom (`post_ad`), and Below Under-Post Modules (`post_ad_bottom`).
-  - Added **Sidebar Ad Slots**: Between categories in the sticky sidebar on desktop and in mobile scroll view — `sidebar_ad_1` (after Political), `sidebar_ad_2` (after Business), and `sidebar_ad_3` (after Foreign).
   - Added a dedicated Customizer section **"Ad Spaces (Desktop & Mobile)"** with `buzzmag_sanitize_ad_code` to safely preserve advertising scripts and ins tags for administrators.
 - **Modern 3D Page Templates Architecture** (`page.php`, `templates/page-*.php`):
   - Upgraded standard pages and page templates (`page.php`, `page-sidebar-right.php`, `page-sidebar-left.php`, `page-full-width.php`) to the modern 70/30 baseline-aligned 3D layout matching `category.php` and `single.php`.
   - Added `.fl-3d-card.fl-single-article-card` styling with media wrap and clean typography, removed comments template, and preserved WooCommerce cart/checkout/account full-width handling.
   - Integrated the sticky 6-Category 3D sidebar (`buzzmag_render_single_sidebar_categories()`) and Under-Page modules (Latest News 6 & Most Read 6 via `buzzmag_render_single_under_post()`).
-  - Added mobile utilities stack support on page views at the bottom of the sidebar.
-- **Homepage 3rd Column Utilities on Mobile Single Post View** (`functions/sri-lankan-utilities.php`, `includes/single-post-widgets.php`, `css/3d-components.css`):
-  - Created centralized helper `buzzmag_render_column_3_utilities()` uniting 4 Video Channels, Top Stories of the Day, Daily Cartoon, WhatsApp Community, Rahu Kalaya/Astrology, Advertise With Us, Facebook, and TikTok cards.
-  - Added the entire utility card sequence to the bottom of the mobile single post view below the 6 sidebar category cards (`.fl-single-mobile-utilities-wrap`), maintaining a clean, clutter-free desktop sidebar.
-- **Homepage 3rd Column Utilities on Mobile Single Post View** (`functions/sri-lankan-utilities.php`, `includes/single-post-widgets.php`, `css/3d-components.css`):
-  - Created centralized helper `buzzmag_render_column_3_utilities()` uniting 4 Video Channels, Top Stories of the Day, Daily Cartoon, WhatsApp Community, Rahu Kalaya/Astrology, Advertise With Us, Facebook, and TikTok cards.
-  - Added the entire utility card sequence to the bottom of the mobile single post view below the 6 sidebar category cards (`.fl-single-mobile-utilities-wrap`), maintaining a clean, clutter-free desktop sidebar.
+  - Added mobile utilities stack support on page views at the bottom of the sidebar (server-side gated via `buzzmag_is_mobile()`).
 - **Removed View Count from Category & Single Posts** (`functions/news-loops.php`, `single.php`, `templates/post-*.php`):
   - Removed view count number and eye icon (`<i class="fa fa-eye"></i>`) from standard 3D post cards (`.fl-post-card-standard`), eliminating view counts from category archive grids and the under-post modules (Latest 6 & Most Read 6 on single posts and category pages).
   - Removed view count metadata from single post page headers (`single.php`, `post-full-width.php`, `post-sidebar-left.php`, `post-sidebar-right.php`).

@@ -833,12 +833,15 @@ function buzzmag_render_column_3_utilities()
  *  1. Video Channels (4 Standalone Cards)
  *  2. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
  *  3. Cartoon of the Day
- *  4. WhatsApp Community Banner
- *  5. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
- *  6. Calendar Widget
- *  7. Advertise With Us (Links to WhatsApp)
- *  8. Facebook Page Card
- *  9. TikTok Banner
+ *  4. Two Vertical Ads (155x600 side-by-side, rendered only when $renderVerticalAds is true)
+ *  5. WhatsApp Community Banner
+ *  6. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
+ *  7. Calendar Widget
+ *  8. Advertise With Us (Links to WhatsApp)
+ *  9. Facebook Page Card
+ * 10. TikTok Banner
+ *
+ * @param bool $renderVerticalAds Whether to render twin vertical ads (true on mobile homepage, false on single post).
  */
 function buzzmag_render_mobile_column_3_utilities($renderVerticalAds = false)
 {
@@ -851,25 +854,26 @@ function buzzmag_render_mobile_column_3_utilities($renderVerticalAds = false)
     // 3. Cartoon of the Day
     buzzmag_render_cartoon_card();
 
+    // 4. Two Vertical Ads (155x600 side-by-side, mobile homepage only)
     if ($renderVerticalAds && function_exists('buzzmag_render_twin_vertical_ads')) {
         buzzmag_render_twin_vertical_ads('home_col3_vert_1', 'home_col3_vert_2');
     }
 
-    // 4. WhatsApp Community Banner
+    // 5. WhatsApp Community Banner
     buzzmag_render_whatsapp_banner();
 
-    // 5. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
+    // 6. Astrological Info: Rahu Kalaya, Subha Dishawa, Maru Sitina Dishawa
     buzzmag_render_astrology_card();
 
-    // 6. Calendar Widget
+    // 7. Calendar Widget
     buzzmag_render_calendar_card();
 
-    // 7. Advertise With Us (Links to WhatsApp)
+    // 8. Advertise With Us (Links to WhatsApp)
     buzzmag_render_advertise_banner();
 
-    // 8. Facebook Page Card
+    // 9. Facebook Page Card
     buzzmag_render_facebook_banner();
 
-    // 9. TikTok Banner
+    // 10. TikTok Banner
     buzzmag_render_tiktok_banner();
 }

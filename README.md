@@ -1,21 +1,21 @@
 # BuzzMag 3D News Portal — User & Administrator Guide
 
-> **Theme Version:** 3.1.0  
+> **Theme Version:** 3.2.4  
 > **Original Author:** FlatLayers  
 > **Rebranded by:** Tiran Jayawardhana ([jayawardhana.tiran@gmail.com](mailto:jayawardhana.tiran@gmail.com))  
 > **Architecture:** Modern 3D Card Sri Lankan News Portal  
 > **Directory Slug:** `buzzmag`  
-> **Release Package:** `dist/buzzmag-3.1.0.zip`
+> **Release Package:** `dist/buzzmag-3.2.4.zip`
 
 ---
 
 ## 1. Overview of the Portal
 
 BuzzMag has been redesigned into a high-performance **3D Card Sri Lankan News & Magazine Portal**.
-- **Visual Design:** Elevated 3D cards with rounded corners (`12px–14px`), subtle multi-layer drop shadows, and responsive hover physics.
-- **Desktop Homepage Layout:** 3-column layout with Lead Story hero, 10 Latest News + 4-Day Most Viewed, 4 Category blocks (5 posts each), 4 standalone Video Channels, Astrology (Rahu Kalaya, Subha/Maru Dishawa), Calendar, Cartoon of the Day, WhatsApp Community Banner, and Below Sections (Politics & Featured Stories).
-- **Mobile Homepage Layout:** single-stream flow optimized for smartphones: Lead Story → Latest 10 → Top Stories of the Week (6) → Category blocks (3 each) → Video Channels & Utilities stream.
-- **Inner Post Layout:** 70/30 split layout where the post image and the sidebar start at the **exact same vertical top baseline**. Below the article: Latest 6 News and Most Read in Last 36 Hours (6 posts).
+- **Visual Design:** Elevated 3D cards with rounded corners (`12px–14px`), crisp contour drop shadows, and responsive hover physics.
+- **Desktop Homepage Layout:** 3-column layout with Lead Story hero, 10 Latest News + 4-Day Most Viewed, 4 Category blocks (5 posts each), 4 standalone Video Channels, Top Stories of the Day (`දවසේ ප්‍රධාන පුවත්`), Cartoon of the Day, WhatsApp Community Banner, Astrology (Rahu Kalaya, Subha/Maru Dishawa), Calendar, Advertise/Facebook/TikTok Banners, Below Sections (Politics & Featured Stories), and customizable Desktop Ad Spaces.
+- **Mobile Homepage Layout:** Single-stream flow optimized for smartphones: Lead Story → Latest 10 → Top Stories of the Week (6) → Category blocks (3 each, interleaved with 300×300 ad slots) → Mobile Utilities stack (Video Channels, Top Stories of the Day, Cartoon, Twin Vertical Ads, WhatsApp, Astrology, Calendar, Advertise, Facebook, TikTok).
+- **Inner Post & Category/Page Layout:** 70/30 split layout where the main content and the 6-category sidebar start at the **exact same vertical top baseline**. Below the article: Latest 6 News and Most Read (staged 96-hour window, 6 posts). On mobile, sidebar ads #3 and #4 are hidden server-side and the mobile utilities stack renders cleanly below the sidebar.
 
 ---
 
@@ -94,18 +94,37 @@ Automatically activates on screens smaller than `992px`:
   - Enter custom text for **Rahu Kalaya Override**, **Subha Dishawa Override**, or **Maru Dishawa Override** whenever you need to publish special auspicious times or holiday adjustments.
   - Leave blank to keep the automatic calculations.
 
-### 5. Managing Cartoon of the Day
+### 5. Managing Top Stories of the Day (`දවසේ ප්‍රධාන පුවත්`)
+1. Go to **Appearance > Customize > 3D News Portal Settings > Top Stories of the Day**.
+2. Click **Select Image** and upload today's summary graphic.
+3. Customize the **Title** (default: `දවසේ ප්‍රධාන පුවත් (Top Stories of the Day)`), optional **Caption / Description**, and optional **Link URL** (defaults to image lightbox if left blank).
+4. *Built-in Fallback:* If no image has been uploaded yet, the theme displays `img/top-stories-placeholder.svg`.
+
+### 6. Managing Cartoon of the Day
 1. Go to **Appearance > Customize > 3D News Portal Settings > Cartoon of the Day**.
 2. Click **Select Image** and upload today's cartoon graphic.
 3. Enter a custom **Title**, optional **Caption / Description**, and optional **Link URL** (defaults to image lightbox if left blank).
 4. *Built-in Fallback:* If no image has been uploaded yet, the theme displays an SVG placeholder (`img/cartoon-placeholder.svg`) so your site never displays broken image icons.
 
-### 6. Managing the WhatsApp Community Banner
-1. Go to **Appearance > Customize > 3D News Portal Settings > WhatsApp Banner**.
-2. Paste your **WhatsApp Group or Channel Invite Link** (e.g., `https://chat.whatsapp.com/your-group-id`).
-3. Set your custom banner title, descriptive subtitle, and button text.
+### 7. Managing Ad Spaces (Desktop & Mobile)
+1. Go to **Appearance > Customize > Ad Spaces (Desktop & Mobile)**.
+2. **Homepage Desktop Ads**:
+   - Lead Top & Bottom (728×90 stacked pairs).
+   - Column 3 Ads: Top (`home_col3_top`), Ad #1 (`home_col3_ad_1` — dynamically moves after Calendar if Video Channels are hidden), Twin Vertical Ads (`home_col3_vert_1` & `home_col3_vert_2`), Ad #2 (`home_col3_ad_2`, after WhatsApp Banner), and Ads #3 & #4 (`home_col3_ad_3`, `home_col3_ad_4`).
+   - **Column 1 & 2 Placement Toggle** (`show_col3_last_ads_in_col12`): When enabled, places `home_col3_ad_3` after Latest News (Column 1) and `home_col3_ad_4` after Local News (Column 2) instead of at the bottom of Column 3.
+3. **Homepage Mobile Ads**:
+   - Between Latest News & Top Stories (`mobile_home_between_latest_1`, `mobile_home_between_latest_2`).
+   - Interleaved between Mobile Category Cards (`home_col3_top` after Local, `home_col3_ad_1` after Off Road, `home_col3_ad_2` after Business).
+   - Twin Vertical Ads (`home_col3_vert_1`, `home_col3_vert_2`) rendered inside the mobile homepage utilities stack after Cartoon of the Day.
+4. **Single Post & Category Sidebar Ads (11 Slots)**:
+   - Top & Bottom of post image / category archive (`post_img_top_1/2`, `post_img_bottom_1/2`).
+   - Side Panel: Top (`post_sidebar_top`), Ad #1 (after Local), Twin Vertical Ads (after Political), Ad #2 (after Off Road), Ad #3 (after Business — desktop only), Ad #4 (after Sports — desktop only).
 
-### 7. Managing the Modern Footer
+### 8. Managing the WhatsApp Community Banner & Social Cards
+1. Go to **Appearance > Customize > 3D News Portal Settings**.
+2. Configure the **WhatsApp Community Banner**, **Advertise With Us** (WhatsApp link), **Facebook Page Card**, and **TikTok Banner** (titles, descriptions, links, button text, and visibility toggles).
+
+### 9. Managing the Modern Footer
 1. Go to **Appearance > Customize > 3D News Portal Settings > Footer Settings**.
 2. Update the **Footer Mission / Description Text** (Sinhala and English).
 3. Connect your official social links under **Appearance > Customize > Social Icons** (Facebook, YouTube, WhatsApp, Twitter, Instagram).
@@ -118,19 +137,23 @@ Automatically activates on screens smaller than `992px`:
 ```
 buzzmag/
 ├── functions/
+│   ├── ads-management.php         Centralized ad rendering engine (single, stacked, twin vertical, sticky bottom)
 │   ├── lead-post.php              Lead post meta box & query helper
-│   ├── news-loops.php             Query engine: latest, top-viewed (4d/36h/week), category cards, 3D card renderers
-│   ├── sri-lankan-utilities.php   Astrology, Rahu Kalaya, Calendar, Cartoon, WhatsApp, and 4 standalone Channel cards
-│   └── customizer.php             Customizer settings panel with all portal controls
+│   ├── news-loops.php             Query engine: latest, top-viewed (4d/96h/week), category cards, 3D card renderers
+│   ├── sri-lankan-utilities.php   Desktop & Mobile utilities stacks: Video Channels, Top Stories, Cartoon, Astrology, Calendar, Social banners
+│   └── customizer.php             Customizer settings panel with all portal & ad space controls
 ├── includes/
-│   ├── home-desktop.php           Desktop 3-column layout & below sections
-│   ├── home-mobile.php            Mobile single-stream layout
-│   └── single-post-widgets.php    Single post under-post blocks (Latest 6, Most Read 36h 6) and 6-cat sidebar
+│   ├── home-desktop.php           Desktop 3-column layout, Col 1/2 300x300 ad slots & below sections
+│   ├── home-mobile.php            Mobile single-stream layout with category-interleaved ads
+│   └── single-post-widgets.php    Single post under-post blocks (Latest 6, Most Read 96h 6) and 6-cat sidebar
 ├── css/
-│   └── 3d-components.css          3D card physics, horizontal news cards, standalone channel cards, dark mode
+│   └── 3d-components.css          3D card physics, horizontal news cards, standalone channel cards, ad containers, dark mode
 ├── img/
-│   └── cartoon-placeholder.svg    Clean fallback graphic for cartoon widget
+│   ├── cartoon-placeholder.svg    Clean fallback graphic for cartoon widget
+│   └── top-stories-placeholder.svg Clean fallback graphic for Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
 ├── single.php                     Single post template (image and sidebar aligned at top)
+├── category.php                   Modern 3D category archive template
+├── page.php                       Modern 3D page template
 ├── templates/                     Post and page layout templates
 ├── footer.php                     Modern footer
 └── build-zip.ps1                  Build script for generating uploadable zip
@@ -142,10 +165,10 @@ buzzmag/
 
 To deploy updates to your live WordPress hosting:
 1. Run `pwsh -File .\build-zip.ps1` in your terminal.
-2. Locate the output zip: `dist/buzzmag-3.1.0.zip`.
+2. Locate the output zip: `dist/buzzmag-3.2.4.zip`.
 3. In your live WordPress admin:
    - Go to **Appearance > Themes > Add New > Upload Theme**.
-   - Select `buzzmag-3.1.0.zip` and click **Install Now**.
+   - Select `buzzmag-3.2.4.zip` and click **Install Now**.
    - Click **Replace active with uploaded**.
 4. All existing Customizer settings, menus, and widgets are preserved because the directory slug remains `buzzmag`.
 
