@@ -89,7 +89,65 @@ function buzzmag_render_article_end_ad() {
 }
 
 /**
+ * Get Rendered Customer Custom Banner Image Ad HTML
+ *
+ * Uses an uploaded Media Library image with automatic proportional height
+ * (supports variable banner aspect ratios such as 970x90, 728x90, etc.).
+ *
+ * @param string $slot_1 First slot ID of the stacked ad group (used to check per-location visibility).
+ * @return string Rendered HTML or empty string if disabled/unset.
+ */
+function buzzmag_get_custom_customer_ad_html( $slot_1 = '' ) {
+    if ( ! get_theme_mod( 'custom_customer_ad_enabled', true ) ) {
+        return '';
+    }
+
+    $img_url = get_theme_mod( 'custom_customer_ad_image', '' );
+    if ( empty( $img_url ) || ! is_string( $img_url ) || '' === trim( $img_url ) ) {
+        return '';
+    }
+
+    // Per-location visibility toggles mapped by stacked ad group's first slot ID.
+    $location_map = array(
+        'home_lead_top_1'    => 'custom_customer_ad_show_home_top',
+        'home_lead_bottom_1' => 'custom_customer_ad_show_home_bottom',
+        'post_img_top_1'     => 'custom_customer_ad_show_post_top',
+        'post_img_bottom_1'  => 'custom_customer_ad_show_post_bottom',
+    );
+
+    if ( '' !== $slot_1 && isset( $location_map[ $slot_1 ] ) ) {
+        if ( ! get_theme_mod( $location_map[ $slot_1 ], true ) ) {
+            return '';
+        }
+    }
+
+    $link_url = trim( (string) get_theme_mod( 'custom_customer_ad_link', '' ) );
+    $alt_text = trim( (string) get_theme_mod( 'custom_customer_ad_alt', '' ) );
+    if ( '' === $alt_text ) {
+        $alt_text = __( 'Advertisement', 'buzzmag' );
+    }
+
+    $img_html = sprintf(
+        '<img src="%s" alt="%s" class="fl-custom-ad-img" loading="lazy" decoding="async" />',
+        esc_url( $img_url ),
+        esc_attr( $alt_text )
+    );
+
+    if ( '' !== $link_url ) {
+        return sprintf(
+            '<a href="%s" target="_blank" rel="noopener noreferrer sponsored" class="fl-custom-ad-link" aria-label="%s">%s</a>',
+            esc_url( $link_url ),
+            esc_attr( $alt_text ),
+            $img_html
+        );
+    }
+
+    return $img_html;
+}
+
+/**
  * Render Two Different (728x90) Ads Centered Stack
+ * Plus optional Customer Image Banner Ad placed between Ad #1 and Ad #2.
  * Used for:
  * - Top of Lead Post (Home)
  * - Bottom of Lead Post (Home)
@@ -102,10 +160,11 @@ function buzzmag_render_article_end_ad() {
  * @return bool True if at least one ad was rendered.
  */
 function buzzmag_render_stacked_centered_ads( $slot_1, $slot_2, $extra_classes = '' ) {
-    $html_1 = buzzmag_get_ad_html( $slot_1 );
-    $html_2 = buzzmag_get_ad_html( $slot_2 );
+    $html_1             = buzzmag_get_ad_html( $slot_1 );
+    $custom_banner_html = buzzmag_get_custom_customer_ad_html( $slot_1 );
+    $html_2             = buzzmag_get_ad_html( $slot_2 );
 
-    if ( '' === $html_1 && '' === $html_2 ) {
+    if ( '' === $html_1 && '' === $custom_banner_html && '' === $html_2 ) {
         return false;
     }
     ?>
@@ -114,6 +173,14 @@ function buzzmag_render_stacked_centered_ads( $slot_1, $slot_2, $extra_classes =
             <div class="fl-ad-slot fl-ad-728x90 fl-ad-<?php echo esc_attr( $slot_1 ); ?>">
                 <div class="fl-ad-content">
                     <?php echo $html_1; ?>
+                </div>
+            </div>
+        <?php endif; ?>
+
+        <?php if ( '' !== $custom_banner_html ) : ?>
+            <div class="fl-ad-slot fl-ad-custom-banner fl-ad-customer-<?php echo esc_attr( $slot_1 ); ?>">
+                <div class="fl-ad-content">
+                    <?php echo $custom_banner_html; ?>
                 </div>
             </div>
         <?php endif; ?>

@@ -1,11 +1,11 @@
 # BuzzMag 3D News Portal — User & Administrator Guide
 
-> **Theme Version:** 3.2.4  
+> **Theme Version:** 3.2.5  
 > **Original Author:** FlatLayers  
 > **Rebranded by:** Tiran Jayawardhana ([jayawardhana.tiran@gmail.com](mailto:jayawardhana.tiran@gmail.com))  
 > **Architecture:** Modern 3D Card Sri Lankan News Portal  
 > **Directory Slug:** `buzzmag`  
-> **Release Package:** `dist/buzzmag-3.2.4.zip`
+> **Release Package:** `dist/buzzmag-3.2.5.zip`
 
 ---
 
@@ -108,15 +108,18 @@ Automatically activates on screens smaller than `992px`:
 
 ### 7. Managing Ad Spaces (Desktop & Mobile)
 1. Go to **Appearance > Customize > Ad Spaces (Desktop & Mobile)**.
-2. **Homepage Desktop Ads**:
+2. **Customer Image Banner Ad (Variable Height — Between Stacked Ads #1 & #2)**:
+   - Upload any customer banner image from the **WordPress Media Library** (`custom_customer_ad_image`), with optional click URL (`custom_customer_ad_link`), alt text (`custom_customer_ad_alt`), master enable toggle (`custom_customer_ad_enabled`), and per-location visibility checkboxes (Homepage Top, Homepage Bottom, Single Post & Category Top, Single Post & Category Bottom).
+   - Automatically scales proportionally up to `718px` wide on desktop (e.g., `970×90` renders at `718×67`) and full width on mobile with `height: auto`, supporting variable banner aspect ratios without cropping or dead whitespace.
+3. **Homepage Desktop Ads**:
    - Lead Top & Bottom (728×90 stacked pairs).
    - Column 3 Ads: Top (`home_col3_top`), Ad #1 (`home_col3_ad_1` — dynamically moves after Calendar if Video Channels are hidden), Twin Vertical Ads (`home_col3_vert_1` & `home_col3_vert_2`), Ad #2 (`home_col3_ad_2`, after WhatsApp Banner), and Ads #3 & #4 (`home_col3_ad_3`, `home_col3_ad_4`).
    - **Column 1 & 2 Placement Toggle** (`show_col3_last_ads_in_col12`): When enabled, places `home_col3_ad_3` after Latest News (Column 1) and `home_col3_ad_4` after Local News (Column 2) instead of at the bottom of Column 3.
-3. **Homepage Mobile Ads**:
+4. **Homepage Mobile Ads**:
    - Between Latest News & Top Stories (`mobile_home_between_latest_1`, `mobile_home_between_latest_2`).
    - Interleaved between Mobile Category Cards (`home_col3_top` after Local, `home_col3_ad_1` after Off Road, `home_col3_ad_2` after Business).
    - Twin Vertical Ads (`home_col3_vert_1`, `home_col3_vert_2`) rendered inside the mobile homepage utilities stack after Cartoon of the Day.
-4. **Single Post & Category Sidebar Ads (11 Slots)**:
+5. **Single Post & Category Sidebar Ads (11 Slots)**:
    - Top & Bottom of post image / category archive (`post_img_top_1/2`, `post_img_bottom_1/2`).
    - Side Panel: Top (`post_sidebar_top`), Ad #1 (after Local), Twin Vertical Ads (after Political), Ad #2 (after Off Road), Ad #3 (after Business — desktop only), Ad #4 (after Sports — desktop only).
 
@@ -165,10 +168,10 @@ buzzmag/
 
 To deploy updates to your live WordPress hosting:
 1. Run `pwsh -File .\build-zip.ps1` in your terminal.
-2. Locate the output zip: `dist/buzzmag-3.2.4.zip`.
+2. Locate the output zip: `dist/buzzmag-3.2.5.zip`.
 3. In your live WordPress admin:
    - Go to **Appearance > Themes > Add New > Upload Theme**.
-   - Select `buzzmag-3.2.4.zip` and click **Install Now**.
+   - Select `buzzmag-3.2.5.zip` and click **Install Now**.
    - Click **Replace active with uploaded**.
 4. All existing Customizer settings, menus, and widgets are preserved because the directory slug remains `buzzmag`.
 

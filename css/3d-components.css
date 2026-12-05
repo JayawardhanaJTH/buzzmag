@@ -2659,6 +2659,54 @@ body.fl-drawer-open {
     }
 }
 
+/* Customer Custom Image Banner Ad (Variable Height & Aspect Ratio) */
+.fl-ad-custom-banner {
+    width: 100%;
+    max-width: 718px;
+    height: auto;
+    min-height: 0;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.fl-ad-custom-banner .fl-ad-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    line-height: 0;
+}
+
+.fl-ad-custom-banner .fl-custom-ad-link {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    line-height: 0;
+    text-decoration: none;
+}
+
+.fl-ad-custom-banner .fl-custom-ad-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto !important;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+    .fl-ad-custom-banner {
+        max-width: 100%;
+        min-height: 0;
+    }
+}
+
 /* Legacy & Custom Ad Container Compatibility */
 .section-ad-wrapper {
     display: flex;

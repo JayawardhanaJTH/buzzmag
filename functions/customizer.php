@@ -1795,6 +1795,99 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 
 		// ---------------------------------------------------------------------
+		// A2. CUSTOMER IMAGE BANNER AD (BETWEEN STACKED ADS - VARIABLE HEIGHT)
+		// ---------------------------------------------------------------------
+		$wp_customize->add_setting( 'custom_customer_ad_enabled', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_customer_ad_enabled', array(
+			'label'       => esc_html__( 'Customer Banner Ad: Enable', 'buzzmag' ),
+			'description' => esc_html__( 'Displays an uploaded customer banner image between stacked Ads #1 and #2. Height adapts automatically to the image aspect ratio (e.g. 970x90 -> 718x67 on desktop).', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_customer_ad_image', array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		) );
+		$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'custom_customer_ad_image', array(
+			'label'       => esc_html__( 'Customer Banner Ad: Image (Media Library)', 'buzzmag' ),
+			'description' => esc_html__( 'Upload or select a customer banner image (e.g. 970x90, 728x90, or any horizontal aspect ratio). Scales proportionally up to 718px wide on desktop and full width on mobile without cropping.', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'priority'    => $ad_p++,
+		) ) );
+
+		$wp_customize->add_setting( 'custom_customer_ad_link', array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		) );
+		$wp_customize->add_control( 'custom_customer_ad_link', array(
+			'label'       => esc_html__( 'Customer Banner Ad: Click Link URL (Optional)', 'buzzmag' ),
+			'description' => esc_html__( 'Target URL when a visitor clicks the banner (opens in a new tab). Leave blank for a non-clickable banner.', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'url',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_customer_ad_alt', array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_text_field',
+		) );
+		$wp_customize->add_control( 'custom_customer_ad_alt', array(
+			'label'       => esc_html__( 'Customer Banner Ad: Alt Text / Campaign Name (Optional)', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'text',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_customer_ad_show_home_top', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_customer_ad_show_home_top', array(
+			'label'       => esc_html__( 'Customer Banner: Show on Homepage Top (Above Lead)', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_customer_ad_show_home_bottom', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_customer_ad_show_home_bottom', array(
+			'label'       => esc_html__( 'Customer Banner: Show on Homepage Bottom (Under Col 1 & 2 / Lead)', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_customer_ad_show_post_top', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_customer_ad_show_post_top', array(
+			'label'       => esc_html__( 'Customer Banner: Show on Single Post & Category Top', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_customer_ad_show_post_bottom', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_customer_ad_show_post_bottom', array(
+			'label'       => esc_html__( 'Customer Banner: Show on Single Post & Category Bottom', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		// ---------------------------------------------------------------------
 		// B. HOMEPAGE ADS (11 AD SLOTS)
 		// ---------------------------------------------------------------------
 		$wp_customize->add_setting( 'home_lead_top_1', array(

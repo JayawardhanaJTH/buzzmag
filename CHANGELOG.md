@@ -12,6 +12,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [3.2.5] - 2026-12-05
+
+### Added
+- **Customer Image Banner Ad (Media Library Upload & Variable Height)** (`functions/ads-management.php`, `functions/customizer.php`, `css/3d-components.css`):
+  - Added `buzzmag_get_custom_customer_ad_html()` and integrated it into `buzzmag_render_stacked_centered_ads()` directly between stacked Ads #1 and #2.
+  - Added WordPress Customizer controls under **Ad Spaces (Desktop & Mobile)**: master enable toggle (`custom_customer_ad_enabled`), Media Library image uploader (`custom_customer_ad_image`), optional click URL (`custom_customer_ad_link`), alt text (`custom_customer_ad_alt`), and per-location checkboxes (`custom_customer_ad_show_home_top`, `custom_customer_ad_show_home_bottom`, `custom_customer_ad_show_post_top`, `custom_customer_ad_show_post_bottom`).
+  - Added `.fl-ad-custom-banner` CSS supporting arbitrary banner aspect ratios (e.g., intrinsic `970×90` scales cleanly to `718×67` on desktop and proportional full width on mobile with `height: auto` and zero forced height clipping).
+
 ## [3.2.4] - 2026-11-30
 
 ### Added & Changed
