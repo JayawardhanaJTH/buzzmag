@@ -15,15 +15,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Render Under-Post Blocks: Latest (6 posts) and Most Read (last 36 hours, 6 posts)
+ * Render Under-Post Blocks: Related News (same tag within 2 weeks, up to 6 posts),
+ * Latest (6 posts), and Most Read (staged 96 hours, 6 posts)
  *
- * @param int  $current_post_id Current post ID to exclude.
- * @param bool $show_middle_ad Whether to render bottom ads between Latest and Most Read (e.g. Category page).
+ * @param int  $current_post_id Current post ID to exclude (and match tags for Related News).
+ * @param bool $show_middle_ad  Whether to render bottom ads between Latest and Most Read (e.g. Category page).
  */
 function buzzmag_render_single_under_post( $current_post_id = 0, $show_middle_ad = false ) {
     $exclude = array();
     if ( ! empty( $current_post_id ) ) {
         $exclude[] = (int) $current_post_id;
+    }
+
+    $related_6 = null;
+    if ( ! empty( $current_post_id ) && 'post' === get_post_type( $current_post_id ) && function_exists( 'buzzmag_query_related_posts_by_tag' ) ) {
+        $related_6 = buzzmag_query_related_posts_by_tag( $current_post_id, 14, 6 );
     }
 
     $latest_6 = new WP_Query( array(
@@ -37,6 +43,25 @@ function buzzmag_render_single_under_post( $current_post_id = 0, $show_middle_ad
     $most_read_6 = buzzmag_query_most_viewed_hours( 96, 6, $exclude );
     ?>
     <div class="fl-single-under-post-blocks">
+        <?php if ( $related_6 && $related_6->have_posts() ) : ?>
+            <!-- 0. Related Posts (Same Tag within 2 Weeks, up to 6 posts) -->
+            <div class="fl-under-block fl-under-related">
+                <div class="fl-block-header">
+                    <span class="fl-badge" style="background:#2980b9;"><i class="fa fa-tags"></i></span>
+                    <h3><?php esc_html_e( 'සබැදි පුවත් (Related News)', 'buzzmag' ); ?></h3>
+                </div>
+                <div class="fl-3d-grid-3">
+                    <?php
+                    while ( $related_6->have_posts() ) :
+                        $related_6->the_post();
+                        buzzmag_render_3d_post_card( get_the_ID(), 'card' );
+                    endwhile;
+                    wp_reset_postdata();
+                    ?>
+                </div>
+            </div>
+        <?php endif; ?>
+
         <!-- 1. Latest Posts (6 posts) -->
         <div class="fl-under-block fl-under-latest">
             <div class="fl-block-header">

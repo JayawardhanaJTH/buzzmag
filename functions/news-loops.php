@@ -129,6 +129,49 @@ function buzzmag_query_most_viewed_days( $days = 4, $count = 1 ) {
 }
 
 /**
+ * Query Related Posts sharing the same tag(s) within a given number of days.
+ *
+ * @param int $post_id Current post ID to match tags against and exclude.
+ * @param int $days    Lookback window in days (default 14 = 2 weeks).
+ * @param int $count   Maximum number of posts to return (default 6).
+ * @return WP_Query|null WP_Query instance, or null if post has no tags.
+ */
+function buzzmag_query_related_posts_by_tag( $post_id, $days = 14, $count = 6 ) {
+    $post_id = (int) $post_id;
+    if ( $post_id <= 0 ) {
+        return null;
+    }
+
+    $tag_ids = wp_get_post_tags( $post_id, array( 'fields' => 'ids' ) );
+    if ( empty( $tag_ids ) || is_wp_error( $tag_ids ) ) {
+        return null;
+    }
+
+    $days       = max( 1, (int) $days );
+    $date_after = function_exists( 'buzzmag_current_datetime' )
+        ? buzzmag_current_datetime()->modify( "-{$days} days" )->format( 'Y-m-d H:i:s' )
+        : $days . ' days ago';
+
+    return new WP_Query( array(
+        'post_type'           => 'post',
+        'post_status'         => 'publish',
+        'posts_per_page'      => (int) $count,
+        'post__not_in'        => array( $post_id ),
+        'tag__in'             => array_map( 'intval', $tag_ids ),
+        'orderby'             => 'date',
+        'order'               => 'DESC',
+        'ignore_sticky_posts' => 1,
+        'no_found_rows'       => true,
+        'date_query'          => array(
+            array(
+                'after'     => $date_after,
+                'inclusive' => true,
+            ),
+        ),
+    ) );
+}
+
+/**
  * Query Top Viewed Posts within a given number of hours (e.g. 96 hours).
  *
  * Staged Window Strategy (Option B):

@@ -12,6 +12,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [3.2.6] - 2026-12-17
+
+### Added
+- **Single Post Under-Post Related News (`සබැදි පුවත්`)** (`functions/news-loops.php`, `includes/single-post-widgets.php`):
+  - Added `buzzmag_query_related_posts_by_tag( $post_id, $days = 14, $count = 6 )` to query up to 6 published posts sharing any tag (`tag__in`) with the current post within the last 14 days (2 weeks) in the active site timezone (`buzzmag_current_datetime()`), excluding the current article.
+  - Rendered **සබැදි පුවත් (Related News)** (`.fl-under-block.fl-under-related` in `.fl-3d-grid-3`) directly above Latest News and Most Read across all single post templates (`single.php`, `post-full-width.php`, `post-sidebar-left.php`, `post-sidebar-right.php`); automatically hidden when no matching tagged posts exist within 2 weeks or on category/page views.
+
 ## [3.2.5] - 2026-12-05
 
 ### Added

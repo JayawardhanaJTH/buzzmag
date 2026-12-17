@@ -1,11 +1,11 @@
 # BuzzMag 3D News Portal — User & Administrator Guide
 
-> **Theme Version:** 3.2.5  
+> **Theme Version:** 3.2.6  
 > **Original Author:** FlatLayers  
 > **Rebranded by:** Tiran Jayawardhana ([jayawardhana.tiran@gmail.com](mailto:jayawardhana.tiran@gmail.com))  
 > **Architecture:** Modern 3D Card Sri Lankan News Portal  
 > **Directory Slug:** `buzzmag`  
-> **Release Package:** `dist/buzzmag-3.2.5.zip`
+> **Release Package:** `dist/buzzmag-3.2.6.zip`
 
 ---
 
@@ -52,6 +52,7 @@ Automatically activates on screens smaller than `992px`:
 |---|---|:---:|---|
 | **Top Article & Sidebar Alignment** | The post image and the right-hand sidebar start on the **exact same top baseline** (`align-items: flex-start; gap: 32px;`). | — | Default in single post view. For no sidebar, pick the "Full Width Post" template. |
 | **Sidebar 6 Categories** | Displays 3 posts each from Local, Off road, Business, Sports, Foreign, and Featured. Each category is an individual 3D card with a 25px bottom margin. | 3 each (18 total) | Category assignments and slugs can be updated in Customizer. |
+| **Under-Post: Related News (සබැදි පුවත්)** | Queries up to 6 published posts sharing any tag (`tag__in`) with the current post within the last **14 days (2 weeks)**, newest first, excluding the current article. Hidden automatically if no matching tagged posts exist. | Up to 6 | Driven automatically by post tags (`Posts > Tags`). |
 | **Under-Post: Latest News** | Queries 6 newest posts, automatically excluding the current article being read. | 6 | Automatic based on publication timestamp. |
 | **Under-Post: Most Read (36 Hours)** | Queries posts published within the last 36 hours, ordered by view count (`post_views_count` DESC). If fewer than 6 exist, automatically backfills with all-time most-viewed posts. | 6 | Driven automatically by readership traffic within a rolling 36-hour window. |
 
@@ -168,10 +169,10 @@ buzzmag/
 
 To deploy updates to your live WordPress hosting:
 1. Run `pwsh -File .\build-zip.ps1` in your terminal.
-2. Locate the output zip: `dist/buzzmag-3.2.5.zip`.
+2. Locate the output zip: `dist/buzzmag-3.2.6.zip`.
 3. In your live WordPress admin:
    - Go to **Appearance > Themes > Add New > Upload Theme**.
-   - Select `buzzmag-3.2.5.zip` and click **Install Now**.
+   - Select `buzzmag-3.2.6.zip` and click **Install Now**.
    - Click **Replace active with uploaded**.
 4. All existing Customizer settings, menus, and widgets are preserved because the directory slug remains `buzzmag`.
 
