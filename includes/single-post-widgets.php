@@ -182,6 +182,11 @@ function buzzmag_render_single_sidebar_categories( $current_post_id = 0 ) {
     ?>
     <div class="fl-single-sidebar-categories">
         <?php
+        // Custom Customer Sidebar Ad (Position: top)
+        if ( function_exists( 'buzzmag_render_custom_sidebar_ad' ) ) {
+            buzzmag_render_custom_sidebar_ad( 'post_sidebar', 'top' );
+        }
+
         // 1. Beginning of Side Panel (300x300 Ad)
         if ( function_exists( 'buzzmag_render_ad_space' ) ) {
             buzzmag_render_ad_space( 'post_sidebar_top', 'fl-ad-300x300' );
@@ -199,6 +204,11 @@ function buzzmag_render_single_sidebar_categories( $current_post_id = 0 ) {
                 buzzmag_render_ad_space( 'post_sidebar_ad_1', 'fl-ad-300x300' );
             }
 
+            // Custom Customer Sidebar Ad (Position: after_first)
+            if ( 0 === $idx && function_exists( 'buzzmag_render_custom_sidebar_ad' ) ) {
+                buzzmag_render_custom_sidebar_ad( 'post_sidebar', 'after_first' );
+            }
+
             // Side Panel Middle: Two Vertical Ads (155x600 side-by-side, after Category 2 Political, idx 1)
             if ( 1 === $idx && function_exists( 'buzzmag_render_twin_vertical_ads' ) ) {
                 buzzmag_render_twin_vertical_ads( 'post_sidebar_vert_1', 'post_sidebar_vert_2' );
@@ -207,6 +217,11 @@ function buzzmag_render_single_sidebar_categories( $current_post_id = 0 ) {
             // Side Panel Ad 2: After Category 3 (Off Road, idx 2)
             if ( 2 === $idx && function_exists( 'buzzmag_render_ad_space' ) ) {
                 buzzmag_render_ad_space( 'post_sidebar_ad_2', 'fl-ad-300x300' );
+            }
+
+            // Custom Customer Sidebar Ad (Position: middle)
+            if ( 2 === $idx && function_exists( 'buzzmag_render_custom_sidebar_ad' ) ) {
+                buzzmag_render_custom_sidebar_ad( 'post_sidebar', 'middle' );
             }
 
             // Side Panel Ad 3: After Category 4 (Business, idx 3) - Desktop Only
@@ -220,6 +235,13 @@ function buzzmag_render_single_sidebar_categories( $current_post_id = 0 ) {
             }
             ?>
         <?php endforeach; ?>
+
+        <?php
+        // Custom Customer Sidebar Ad (Position: bottom)
+        if ( function_exists( 'buzzmag_render_custom_sidebar_ad' ) ) {
+            buzzmag_render_custom_sidebar_ad( 'post_sidebar', 'bottom' );
+        }
+        ?>
     </div>
 
     <!-- Mobile-Only: Homepage 3rd Column Utilities (Videos & Sri Lankan Utilities) at bottom of single post view -->

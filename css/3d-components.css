@@ -2707,6 +2707,55 @@ body.fl-drawer-open {
     }
 }
 
+/* Customer Custom Sidebar Image Ad (Variable Height, up to 300px wide) */
+.fl-ad-custom-sidebar {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    min-height: 0;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.fl-ad-custom-sidebar .fl-ad-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    line-height: 0;
+}
+
+.fl-ad-custom-sidebar .fl-custom-ad-link {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    line-height: 0;
+    text-decoration: none;
+}
+
+.fl-ad-custom-sidebar .fl-custom-ad-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto !important;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+@media (max-width: 767px) {
+    .fl-ad-custom-sidebar {
+        max-width: 300px;
+        width: 100%;
+        margin: 14px auto;
+    }
+}
+
 /* Legacy & Custom Ad Container Compatibility */
 .section-ad-wrapper {
     display: flex;

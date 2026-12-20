@@ -760,6 +760,11 @@ function buzzmag_render_column_3_utilities()
     $show_last_ads_in_col12 = get_theme_mod('show_col3_last_ads_in_col12', true);
     $hide_video_channels    = (bool) get_theme_mod('hide_video_channels', false);
 
+    // Custom Customer Sidebar Ad (Position: top)
+    if (function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'top');
+    }
+
     // 1. Beginning of 3rd Column (300x300 Ad)
     if (function_exists('buzzmag_render_ad_space')) {
         buzzmag_render_ad_space('home_col3_top', 'fl-ad-300x300');
@@ -776,12 +781,22 @@ function buzzmag_render_column_3_utilities()
     // 4. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
     buzzmag_render_top_stories_card();
 
+    // Custom Customer Sidebar Ad (Position: after_first)
+    if (function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'after_first');
+    }
+
     // 5. Cartoon of the Day
     buzzmag_render_cartoon_card();
 
     // 6. Middle of 3rd Column: Two Vertical Ads (155x600 side-by-side)
     if (function_exists('buzzmag_render_twin_vertical_ads')) {
         buzzmag_render_twin_vertical_ads('home_col3_vert_1', 'home_col3_vert_2');
+    }
+
+    // Custom Customer Sidebar Ad (Position: middle)
+    if (function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'middle');
     }
 
     // 7. WhatsApp Community Banner
@@ -821,6 +836,11 @@ function buzzmag_render_column_3_utilities()
     if (! $show_last_ads_in_col12 && function_exists('buzzmag_render_ad_space')) {
         buzzmag_render_ad_space('home_col3_ad_4', 'fl-ad-300x300');
     }
+
+    // Custom Customer Sidebar Ad (Position: bottom)
+    if (function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'bottom');
+    }
 }
 
 /**
@@ -841,15 +861,25 @@ function buzzmag_render_column_3_utilities()
  *  9. Facebook Page Card
  * 10. TikTok Banner
  *
- * @param bool $renderVerticalAds Whether to render twin vertical ads (true on mobile homepage, false on single post).
+ * @param bool $renderVerticalAds Whether to render twin vertical ads & mobile homepage custom sidebar ad (true on mobile homepage, false on single post).
  */
 function buzzmag_render_mobile_column_3_utilities($renderVerticalAds = false)
 {
+    // Custom Customer Sidebar Ad (Position: top, mobile homepage only)
+    if ($renderVerticalAds && function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'top');
+    }
+
     // 1. Video Channels (4 Standalone Cards)
     buzzmag_render_video_channels_card();
 
     // 2. Top Stories of the Day (දවසේ ප්‍රධාන පුවත්)
     buzzmag_render_top_stories_card();
+
+    // Custom Customer Sidebar Ad (Position: after_first, mobile homepage only)
+    if ($renderVerticalAds && function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'after_first');
+    }
 
     // 3. Cartoon of the Day
     buzzmag_render_cartoon_card();
@@ -857,6 +887,11 @@ function buzzmag_render_mobile_column_3_utilities($renderVerticalAds = false)
     // 4. Two Vertical Ads (155x600 side-by-side, mobile homepage only)
     if ($renderVerticalAds && function_exists('buzzmag_render_twin_vertical_ads')) {
         buzzmag_render_twin_vertical_ads('home_col3_vert_1', 'home_col3_vert_2');
+    }
+
+    // Custom Customer Sidebar Ad (Position: middle, mobile homepage only)
+    if ($renderVerticalAds && function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'middle');
     }
 
     // 5. WhatsApp Community Banner
@@ -876,4 +911,9 @@ function buzzmag_render_mobile_column_3_utilities($renderVerticalAds = false)
 
     // 10. TikTok Banner
     buzzmag_render_tiktok_banner();
+
+    // Custom Customer Sidebar Ad (Position: bottom, mobile homepage only)
+    if ($renderVerticalAds && function_exists('buzzmag_render_custom_sidebar_ad')) {
+        buzzmag_render_custom_sidebar_ad('home_col3', 'bottom');
+    }
 }

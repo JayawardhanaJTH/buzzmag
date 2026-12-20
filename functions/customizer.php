@@ -1888,6 +1888,95 @@ function buzzmag_customizer( $wp_customize ) {
 		) );
 
 		// ---------------------------------------------------------------------
+		// A3. CUSTOMER SIDEBAR IMAGE AD (HOMEPAGE 3RD COLUMN & POST/CAT SIDEBAR)
+		// ---------------------------------------------------------------------
+		$wp_customize->add_setting( 'custom_sidebar_ad_enabled', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_sidebar_ad_enabled', array(
+			'label'       => esc_html__( 'Customer Sidebar Ad: Enable', 'buzzmag' ),
+			'description' => esc_html__( 'Displays an uploaded customer image ad in the Homepage 3rd Column and/or Single Post & Category Sidebar. Scales proportionally up to 300px wide with automatic height.', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_sidebar_ad_image', array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		) );
+		$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'custom_sidebar_ad_image', array(
+			'label'       => esc_html__( 'Customer Sidebar Ad: Image (Media Library)', 'buzzmag' ),
+			'description' => esc_html__( 'Upload or select a customer sidebar ad image (e.g. 300x300, 300x250, 300x600, or any aspect ratio). Renders centered up to 300px wide with automatic height.', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'priority'    => $ad_p++,
+		) ) );
+
+		$wp_customize->add_setting( 'custom_sidebar_ad_link', array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		) );
+		$wp_customize->add_control( 'custom_sidebar_ad_link', array(
+			'label'       => esc_html__( 'Customer Sidebar Ad: Click Link URL (Optional)', 'buzzmag' ),
+			'description' => esc_html__( 'Target URL when a visitor clicks the sidebar ad (opens in a new tab). Leave blank for a non-clickable image.', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'url',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_sidebar_ad_alt', array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_text_field',
+		) );
+		$wp_customize->add_control( 'custom_sidebar_ad_alt', array(
+			'label'       => esc_html__( 'Customer Sidebar Ad: Alt Text / Campaign Name (Optional)', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'text',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_sidebar_ad_position', array(
+			'default'           => 'top',
+			'sanitize_callback' => 'buzzmag_sanitize_sidebar_ad_position',
+		) );
+		$wp_customize->add_control( 'custom_sidebar_ad_position', array(
+			'label'       => esc_html__( 'Customer Sidebar Ad: Placement Position', 'buzzmag' ),
+			'description' => esc_html__( 'Choose where in the sidebar the customer image ad appears.', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'select',
+			'choices'     => array(
+				'top'         => esc_html__( 'Top of Sidebar', 'buzzmag' ),
+				'after_first' => esc_html__( 'After 1st Card (Top Stories / Local News)', 'buzzmag' ),
+				'middle'      => esc_html__( 'Middle of Sidebar', 'buzzmag' ),
+				'bottom'      => esc_html__( 'Bottom of Sidebar', 'buzzmag' ),
+			),
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_sidebar_ad_show_home_col3', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_sidebar_ad_show_home_col3', array(
+			'label'       => esc_html__( 'Customer Sidebar Ad: Show in Homepage 3rd Column', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		$wp_customize->add_setting( 'custom_sidebar_ad_show_post_sidebar', array(
+			'default'           => true,
+			'sanitize_callback' => 'buzzmag_sanitize_checkbox',
+		) );
+		$wp_customize->add_control( 'custom_sidebar_ad_show_post_sidebar', array(
+			'label'       => esc_html__( 'Customer Sidebar Ad: Show in Single Post & Category Sidebar', 'buzzmag' ),
+			'section'     => 'buzzmag_ad_spaces_section',
+			'type'        => 'checkbox',
+			'priority'    => $ad_p++,
+		) );
+
+		// ---------------------------------------------------------------------
 		// B. HOMEPAGE ADS (11 AD SLOTS)
 		// ---------------------------------------------------------------------
 		$wp_customize->add_setting( 'home_lead_top_1', array(
@@ -2253,6 +2342,12 @@ function buzzmag_sanitize_ad_code( $input ) {
         return $input;
     }
     return wp_kses_post( $input );
+}
+
+// Sanitize Customer Sidebar Ad Position Select
+function buzzmag_sanitize_sidebar_ad_position( $input ) {
+    $valid = array( 'top', 'after_first', 'middle', 'bottom' );
+    return in_array( $input, $valid, true ) ? $input : 'top';
 }
 
 // Safe Header Script Sanitizer

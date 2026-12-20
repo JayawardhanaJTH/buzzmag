@@ -198,6 +198,72 @@ function buzzmag_render_stacked_centered_ads( $slot_1, $slot_2, $extra_classes =
 }
 
 /**
+ * Render Customer Custom Sidebar Image Ad (Variable Height, up to 300px wide)
+ *
+ * Uses an uploaded Media Library image with optional click URL, alt text,
+ * per-sidebar visibility toggles (Homepage 3rd Column & Single Post/Category Sidebar),
+ * and selectable placement (top, after_first, middle, bottom).
+ *
+ * @param string $context  Sidebar context: 'home_col3' or 'post_sidebar'.
+ * @param string $position Slot position: 'top', 'after_first', 'middle', or 'bottom'.
+ * @return bool True if ad was rendered, false otherwise.
+ */
+function buzzmag_render_custom_sidebar_ad( $context, $position ) {
+    if ( ! get_theme_mod( 'custom_sidebar_ad_enabled', true ) ) {
+        return false;
+    }
+
+    $img_url = get_theme_mod( 'custom_sidebar_ad_image', '' );
+    if ( empty( $img_url ) || ! is_string( $img_url ) || '' === trim( $img_url ) ) {
+        return false;
+    }
+
+    $context_map = array(
+        'home_col3'    => 'custom_sidebar_ad_show_home_col3',
+        'post_sidebar' => 'custom_sidebar_ad_show_post_sidebar',
+    );
+    if ( ! isset( $context_map[ $context ] ) || ! get_theme_mod( $context_map[ $context ], true ) ) {
+        return false;
+    }
+
+    $selected_position = get_theme_mod( 'custom_sidebar_ad_position', 'top' );
+    if ( $selected_position !== $position ) {
+        return false;
+    }
+
+    $link_url = trim( (string) get_theme_mod( 'custom_sidebar_ad_link', '' ) );
+    $alt_text = trim( (string) get_theme_mod( 'custom_sidebar_ad_alt', '' ) );
+    if ( '' === $alt_text ) {
+        $alt_text = __( 'Advertisement', 'buzzmag' );
+    }
+
+    $img_html = sprintf(
+        '<img src="%s" alt="%s" class="fl-custom-ad-img" loading="lazy" decoding="async" />',
+        esc_url( $img_url ),
+        esc_attr( $alt_text )
+    );
+
+    if ( '' !== $link_url ) {
+        $inner_html = sprintf(
+            '<a href="%s" target="_blank" rel="noopener noreferrer sponsored" class="fl-custom-ad-link" aria-label="%s">%s</a>',
+            esc_url( $link_url ),
+            esc_attr( $alt_text ),
+            $img_html
+        );
+    } else {
+        $inner_html = $img_html;
+    }
+    ?>
+    <div class="fl-ad-space fl-ad-custom-sidebar fl-ad-custom-sidebar-<?php echo esc_attr( $context ); ?> fl-ad-pos-<?php echo esc_attr( $position ); ?>">
+        <div class="fl-ad-content">
+            <?php echo $inner_html; ?>
+        </div>
+    </div>
+    <?php
+    return true;
+}
+
+/**
  * Render Two 300x300 Ads Stacked / Centered
  * Used for:
  * - Mobile Homepage: Between Latest News and Top Stories / Most Viewed
