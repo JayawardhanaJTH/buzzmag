@@ -12,6 +12,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [3.2.7] - 2026-12-20
+
+### Added
+- **Customer Sidebar Image Ad (Homepage 3rd Column & Single Post / Category Sidebar)** (`functions/ads-management.php`, `functions/customizer.php`, `functions/sri-lankan-utilities.php`, `includes/single-post-widgets.php`, `css/3d-components.css`):
+  - Added `buzzmag_render_custom_sidebar_ad( $context, $position )` supporting Media Library image upload, optional click URL (`target="_blank" rel="noopener noreferrer sponsored"`), alt text, master enable toggle, per-sidebar visibility toggles (`custom_sidebar_ad_show_home_col3`, `custom_sidebar_ad_show_post_sidebar`), and selectable placement (`top`, `after_first`, `middle`, `bottom`).
+  - Integrated into both `buzzmag_render_column_3_utilities()` (and mobile homepage utilities stack) and `buzzmag_render_single_sidebar_categories()` without duplicating on mobile single posts.
+  - Added `.fl-ad-custom-sidebar` responsive CSS centered up to `300px` wide with `height: auto` to support square, rectangle, portrait, or custom aspect ratios cleanly.
+
 ## [3.2.6] - 2026-12-17
 
 ### Added
